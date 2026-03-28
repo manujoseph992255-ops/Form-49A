@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form 9A | Typing Activity</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved" style="color: var(--accent); margin-right: 10px;"></i>
+            <span style="font-weight: 700; letter-spacing: 1px;">OFFICIAL FORM 49A PORTAL</span>
+        </div>
+        <div class="user-info">
+            <span style="margin-right: 20px; font-size: 0.9rem; color: var(--text-gray);">Session: Active</span>
+            <button class="login-btn" style="padding: 8px 16px; margin: 0; font-size: 0.8rem; background: transparent; border: 1px solid var(--accent); color: var(--accent);" onclick="window.location.href='index.html'">LOGOUT</button>
+        </div>
+    </nav>
+
+    <div class="main-layout">
+        <!-- PDF Viewer Side -->
+        <div class="pdf-viewer">
+            <iframe src="Form49A.pdf#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf"></iframe>
+        </div>
+
+        <!-- Form Entry Side -->
+        <div class="form-workspace">
+            <div class="form-section">
+                <h2>1. FULL NAME AND TITLE</h2>
+                
+                <div class="input-row">
+                    <div>
+                        <span class="field-label mandatory">TITLE</span>
+                        <div style="display: flex; gap: 1rem;">
+                            <label style="font-size: 0.85rem;"><input type="radio" name="title" required> Shri</label>
+                            <label style="font-size: 0.85rem;"><input type="radio" name="title"> Smt.</label>
+                            <label style="font-size: 0.85rem;"><input type="radio" name="title"> Kumari</label>
+                            <label style="font-size: 0.85rem;"><input type="radio" name="title"> M/s</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-row" style="grid-template-columns: 1fr;">
+                    <div>
+                        <span class="field-label mandatory">LAST NAME / SURNAME</span>
+                        <div class="char-grid" id="lastNameGrid"></div>
+                    </div>
+                </div>
+
+                <div class="input-row" style="grid-template-columns: 1fr;">
+                    <div>
+                        <span class="field-label mandatory">FIRST NAME</span>
+                        <div class="char-grid" id="firstNameGrid"></div>
+                    </div>
+                </div>
+
+                <div class="input-row" style="grid-template-columns: 1fr;">
+                    <div>
+                        <span class="field-label">MIDDLE NAME</span>
+                        <div class="char-grid" id="middleNameGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>5. DATE OF BIRTH / INCORPORATION</h2>
+                <div class="input-row">
+                    <div>
+                        <span class="field-label mandatory">DD / MM / YYYY</span>
+                        <div class="char-grid" id="dobGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>7. ADDRESS (RESIDENCE)</h2>
+                <div class="input-row" style="grid-template-columns: 1fr;">
+                    <div>
+                        <span class="field-label mandatory">FLAT / ROOM / DOOR / BLOCK NO.</span>
+                        <div class="char-grid" id="flatGrid"></div>
+                    </div>
+                </div>
+                <div class="input-row" style="grid-template-columns: 1fr;">
+                    <div>
+                        <span class="field-label mandatory">NAME OF PREMISES / BUILDING / VILLAGE</span>
+                        <div class="char-grid" id="buildingGrid"></div>
+                    </div>
+                </div>
+                <div class="input-row" style="grid-template-columns: 1fr;">
+                    <div>
+                        <span class="field-label">ROAD / STREET / LANE/ POST OFFICE</span>
+                        <div class="char-grid" id="roadGrid"></div>
+                    </div>
+                </div>
+                <div class="input-row" style="grid-template-columns: 1fr;">
+                    <div>
+                        <span class="field-label">AREA / LOCALITY / TALUKA/ SUB-DIVISION</span>
+                        <div class="char-grid" id="areaGrid"></div>
+                    </div>
+                </div>
+                <div class="input-row" style="grid-template-columns: 1fr 1fr;">
+                    <div>
+                        <span class="field-label mandatory">TOWN / CITY / DISTRICT</span>
+                        <div class="char-grid" id="cityGrid"></div>
+                    </div>
+                    <div>
+                        <span class="field-label mandatory">STATE / UNION TERRITORY</span>
+                        <select id="state" required>
+                            <option value="">Select State</option>
+                            <option value="MH">Maharashtra</option>
+                            <option value="DL">Delhi</option>
+                            <option value="UP">Uttar Pradesh</option>
+                            <!-- More states can be added -->
+                        </select>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div>
+                        <span class="field-label mandatory">PINCODE</span>
+                        <div class="char-grid" id="pincodeGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section" style="text-align: center; background: transparent; box-shadow: none;">
+                <button type="button" class="submit-btn" onclick="validateForm()">
+                    SUBMIT FORM <i class="fa-solid fa-paper-plane" style="margin-left: 8px;"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize grids
+        function createGrid(containerId, count) {
+            const container = document.getElementById(containerId);
+            for (let i = 0; i < count; i++) {
+                const box = document.createElement('input');
+                box.type = 'text';
+                box.maxLength = 1;
+                box.className = 'char-box';
+                box.dataset.index = i;
+                
+                // Auto-advance
+                box.addEventListener('input', (e) => {
+                    if (e.target.value.length === 1 && i < count - 1) {
+                        container.children[i + 1].focus();
+                    }
+                });
+
+                // Backspace logic
+                box.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && e.target.value === '' && i > 0) {
+                        container.children[i - 1].focus();
+                    }
+                });
+
+                container.appendChild(box);
+            }
+        }
+
+        createGrid('lastNameGrid', 25);
+        createGrid('firstNameGrid', 25);
+        createGrid('middleNameGrid', 25);
+        createGrid('dobGrid', 8);
+        createGrid('flatGrid', 25);
+        createGrid('buildingGrid', 25);
+        createGrid('roadGrid', 25);
+        createGrid('areaGrid', 25);
+        createGrid('cityGrid', 25);
+        createGrid('pincodeGrid', 6);
+    </script>
+</body>
+</html>

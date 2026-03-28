@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form No. 49A | PAN Application Typing Activity</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Logout button -->
+    <a href="login.html" class="logout-btn" onclick="sessionStorage.removeItem('loggedIn')">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+
+    <div class="page-wrap">
+        <div class="form-card">
+
+            <!-- ═══ Header ═══ -->
+            <div class="form-header">
+                <img src="Kvj logo.jpeg" alt="KVJ Logo" style="max-height: 70px; margin-bottom: 20px; object-fit: contain;">
+                <div class="hdr-box">
+                    <h1>Form No. 49A — PAN Application</h1>
+                    <p>Enter the <span>details</span> as appearing in proof of identity / date of birth / address documents.</p>
+                </div>
+            </div>
+
+            <!-- ═══ SECTION 1: Full Name ═══ -->
+            <div class="section-divider">Section 1 — Full Name</div>
+
+            <div class="form-row">
+                <div class="lbl">Title <span class="star">*</span></div>
+                <div class="radios">
+                    <label><input type="radio" name="title" value="Shri"> Shri</label>
+                    <label><input type="radio" name="title" value="Smt"> Smt.</label>
+                    <label><input type="radio" name="title" value="Kumari"> Kumari</label>
+                    <label><input type="radio" name="title" value="Ms"> M/s</label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="lbl">Last Name / Surname <span class="star">*</span></div>
+                <input type="text" class="inp" id="lastName" placeholder="Last Name / Surname">
+            </div>
+
+            <div class="form-row">
+                <div class="lbl">First Name <span class="star">*</span></div>
+                <input type="text" class="inp" id="firstName" placeholder="First Name">
+            </div>
+
+            <div class="form-row">
+                <div class="lbl">Middle Name</div>
+                <input type="text" class="inp" id="middleName" placeholder="Middle Name (if any)">
+            </div>
+
+            <!-- ═══ SECTION 2: Abbreviation ═══ -->
+            <div class="section-divider">Section 2 — Name on PAN Card</div>
+
+            <div class="form-row">
+                <div class="lbl">Abbreviated Name for PAN card <span class="star">*</span></div>
+                <input type="text" class="inp" id="abbrName" placeholder="Short name as to be printed on PAN card">
+            </div>
+
+            <!-- ═══ SECTION 3: Other Name ═══ -->
+            <div class="section-divider">Section 3 — Other Name</div>
+
+            <div class="form-row">
+                <div class="lbl">Have you ever been known by any other name? <span class="star">*</span></div>
+                <div class="radios">
+                    <label><input type="radio" name="otherName" value="Yes"> Yes</label>
+                    <label><input type="radio" name="otherName" value="No"> No</label>
+                </div>
+            </div>
+
+            <div class="form-row" id="otherNameDetails" style="display:none;">
+                <div class="lbl">Other Name (Last / First / Middle)</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+                    <input type="text" class="inp" id="otherLastName" placeholder="Last Name">
+                    <input type="text" class="inp" id="otherFirstName" placeholder="First Name">
+                    <input type="text" class="inp" id="otherMiddleName" placeholder="Middle Name">
+                </div>
+            </div>
+
+            <!-- ═══ SECTION 4: Gender ═══ -->
+            <div class="section-divider">Section 4 — Gender (Individuals only)</div>
+
+            <div class="form-row">
+                <div class="lbl">Gender <span class="star">*</span></div>
+                <div class="radios">
+                    <label><input type="radio" name="gender" value="Male"> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                    <label><input type="radio" name="gender" value="Transgender"> Transgender</label>
+                </div>
+            </div>
+
+            <!-- ═══ SECTION 5: Date of Birth ═══ -->
+            <div class="section-divider">Section 5 — Date of Birth / Incorporation</div>
+
+            <div class="form-row">
+                <div class="lbl">Date of Birth / Incorporation <span class="star">*</span></div>
+                <input type="text" class="inp" id="dob" placeholder="DD / MM / YYYY">
+            </div>
+
+            <!-- ═══ SECTION 6: Parents ═══ -->
+            <div class="section-divider">Section 6 — Details of Parents (Individual applicants only)</div>
+
+            <div class="form-row">
+                <div class="lbl">Father's Last Name <span class="star">*</span></div>
+                <input type="text" class="inp" id="fatherLast" placeholder="Father's Last Name">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Father's First Name <span class="star">*</span></div>
+                <input type="text" class="inp" id="fatherFirst" placeholder="Father's First Name">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Father's Middle Name</div>
+                <input type="text" class="inp" id="fatherMiddle" placeholder="Father's Middle Name">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Single Parent (Mother's name only)?</div>
+                <div class="radios">
+                    <label><input type="radio" name="singleParent" value="Yes"> Yes</label>
+                    <label><input type="radio" name="singleParent" value="No"> No</label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="lbl">Mother's Last Name</div>
+                <input type="text" class="inp" id="motherLast" placeholder="Mother's Last Name">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Mother's First Name</div>
+                <input type="text" class="inp" id="motherFirst" placeholder="Mother's First Name">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Mother's Middle Name</div>
+                <input type="text" class="inp" id="motherMiddle" placeholder="Mother's Middle Name">
+            </div>
+
+            <!-- ═══ SECTION 7: Address ═══ -->
+            <div class="section-divider">Section 7 — Residence Address</div>
+
+            <div class="form-row">
+                <div class="lbl">Flat / Room / Door / Block No. <span class="star">*</span></div>
+                <input type="text" class="inp" id="addrFlat" placeholder="Flat / Room / Door / Block No.">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Building / Premises / Village <span class="star">*</span></div>
+                <input type="text" class="inp" id="addrBuilding" placeholder="Name of Premises / Building / Village">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Road / Street / Lane / Post Office</div>
+                <input type="text" class="inp" id="addrRoad" placeholder="Road / Street / Lane / Post Office">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Area / Locality / Taluka</div>
+                <input type="text" class="inp" id="addrArea" placeholder="Area / Locality / Taluka / Sub-Division">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Town / City / District <span class="star">*</span></div>
+                <input type="text" class="inp" id="addrCity" placeholder="Town / City / District">
+            </div>
+            <div class="form-row">
+                <div class="lbl">State / Union Territory <span class="star">*</span></div>
+                <select class="sel" id="addrState">
+                    <option value="">-Select-</option>
+                    <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+                    <option>Assam</option><option>Bihar</option>
+                    <option>Chandigarh</option><option>Chhattisgarh</option>
+                    <option>Delhi</option><option>Goa</option>
+                    <option>Gujarat</option><option>Haryana</option>
+                    <option>Himachal Pradesh</option><option>Jammu & Kashmir</option>
+                    <option>Jharkhand</option><option>Karnataka</option>
+                    <option>Kerala</option><option>Ladakh</option>
+                    <option>Lakshadweep</option><option>Madhya Pradesh</option>
+                    <option>Maharashtra</option><option>Manipur</option>
+                    <option>Meghalaya</option><option>Mizoram</option>
+                    <option>Nagaland</option><option>Odisha</option>
+                    <option>Puducherry</option><option>Punjab</option>
+                    <option>Rajasthan</option><option>Sikkim</option>
+                    <option>Tamil Nadu</option><option>Telangana</option>
+                    <option>Tripura</option><option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option><option>West Bengal</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="lbl">Pincode / Zip code <span class="star">*</span></div>
+                <input type="text" class="inp" id="addrPincode" placeholder="6-digit Pincode" maxlength="6">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Country</div>
+                <input type="text" class="inp" id="addrCountry" value="India" placeholder="Country">
+            </div>
+
+            <!-- ═══ SECTION 8: Office Address ═══ -->
+            <div class="section-divider">Section 8 — Office Address (if applicable)</div>
+
+            <div class="form-row">
+                <div class="lbl">Office Name</div>
+                <input type="text" class="inp" id="officeName" placeholder="Name of Office / Organisation">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Flat / Room / Door / Block No.</div>
+                <input type="text" class="inp" id="officeFlat" placeholder="Flat / Room / Door / Block No.">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Town / City / District</div>
+                <input type="text" class="inp" id="officeCity" placeholder="Town / City / District">
+            </div>
+            <div class="form-row">
+                <div class="lbl">State / Union Territory</div>
+                <select class="sel" id="officeState">
+                    <option value="">-Select-</option>
+                    <option>Andhra Pradesh</option><option>Assam</option>
+                    <option>Bihar</option><option>Delhi</option>
+                    <option>Gujarat</option><option>Haryana</option>
+                    <option>Karnataka</option><option>Kerala</option>
+                    <option>Madhya Pradesh</option><option>Maharashtra</option>
+                    <option>Punjab</option><option>Rajasthan</option>
+                    <option>Tamil Nadu</option><option>Telangana</option>
+                    <option>Uttar Pradesh</option><option>West Bengal</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="lbl">Office Pincode</div>
+                <input type="text" class="inp" id="officePincode" placeholder="6-digit Pincode" maxlength="6">
+            </div>
+
+            <!-- ═══ SECTION 9: Telephone & Email ═══ -->
+            <div class="section-divider">Section 9 — Telephone Number & Email ID</div>
+
+            <div class="form-row">
+                <div class="lbl">Telephone Number (Residence) <span class="star">*</span></div>
+                <input type="text" class="inp" id="phoneRes" placeholder="STD Code + Phone Number">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Telephone Number (Office)</div>
+                <input type="text" class="inp" id="phoneOff" placeholder="STD Code + Phone Number">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Mobile Number <span class="star">*</span></div>
+                <input type="text" class="inp" id="mobile" placeholder="10-digit Mobile Number" maxlength="10">
+            </div>
+            <div class="form-row">
+                <div class="lbl">Email Address <span class="star">*</span></div>
+                <input type="email" class="inp" id="email" placeholder="example@domain.com">
+            </div>
+
+            <!-- ═══ SECTION 10: Status ═══ -->
+            <div class="section-divider">Section 10 — Status of Applicant</div>
+
+            <div class="form-row">
+                <div class="lbl">Applicant Status <span class="star">*</span></div>
+                <select class="sel" id="applicantStatus">
+                    <option value="">-Select-</option>
+                    <option>Individual</option>
+                    <option>Hindu Undivided Family</option>
+                    <option>Company</option>
+                    <option>Firm / LLP</option>
+                    <option>Association of Persons</option>
+                    <option>Body of Individuals</option>
+                    <option>Local Authority</option>
+                    <option>Artificial Juridical Person</option>
+                    <option>Trust</option>
+                </select>
+            </div>
+
+            <!-- ═══ SECTION 11: Registration Number ═══ -->
+            <div class="section-divider">Section 11 — Registration Number (Companies/Firms/Trusts)</div>
+
+            <div class="form-row">
+                <div class="lbl">Registration Number</div>
+                <input type="text" class="inp" id="regNo" placeholder="Registration Number (if applicable)">
+            </div>
+
+            <!-- ═══ SECTION 12: Source of Income ═══ -->
+            <div class="section-divider">Section 12 — Source of Income</div>
+
+            <div class="form-row">
+                <div class="lbl">Primary Source of Income <span class="star">*</span></div>
+                <select class="sel" id="incomeSource">
+                    <option value="">-Select-</option>
+                    <option>Salary</option>
+                    <option>Capital Gains</option>
+                    <option>House Property</option>
+                    <option>Business / Profession</option>
+                    <option>Other Sources</option>
+                    <option>No Income</option>
+                </select>
+            </div>
+
+            <!-- ═══ SECTION 13: AO Code ═══ -->
+            <div class="section-divider">Section 13 — Assessing Officer (AO) Code</div>
+
+            <div class="form-row">
+                <div class="lbl">AO Code <span class="star">*</span></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px;">
+                    <input type="text" class="inp" id="aoArea" placeholder="Area Code" maxlength="3">
+                    <input type="text" class="inp" id="aoType" placeholder="AO Type" maxlength="2">
+                    <input type="text" class="inp" id="aoRange" placeholder="Range Code" maxlength="3">
+                    <input type="text" class="inp" id="aoNo" placeholder="AO No." maxlength="2">
+                </div>
+            </div>
+
+            <!-- ═══ SECTION 14: Documents ═══ -->
+            <div class="section-divider">Section 14 — Documents Submitted</div>
+
+            <div class="form-row">
+                <div class="lbl">Proof of Identity <span class="star">*</span></div>
+                <select class="sel" id="proofId">
+                    <option value="">-Select-</option>
+                    <option>Aadhaar Card</option>
+                    <option>Passport</option>
+                    <option>Voter's Identity Card</option>
+                    <option>Driving Licence</option>
+                    <option>Photo Identity Card (Government issued)</option>
+                    <option>Bank Certificate</option>
+                    <option>Certificate of Identity signed by MP / MLA / Municipal Councillor</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="lbl">Proof of Address <span class="star">*</span></div>
+                <select class="sel" id="proofAddr">
+                    <option value="">-Select-</option>
+                    <option>Aadhaar Card</option>
+                    <option>Passport</option>
+                    <option>Voter's Identity Card</option>
+                    <option>Driving Licence</option>
+                    <option>Latest Electricity Bill</option>
+                    <option>Latest Telephone Bill</option>
+                    <option>Latest Bank Account Statement</option>
+                    <option>Latest Credit Card Statement</option>
+                    <option>Ration Card</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="lbl">Proof of Date of Birth <span class="star">*</span></div>
+                <select class="sel" id="proofDob">
+                    <option value="">-Select-</option>
+                    <option>Birth Certificate</option>
+                    <option>Passport</option>
+                    <option>School Leaving Certificate</option>
+                    <option>Matriculation Certificate</option>
+                    <option>Marriage Certificate</option>
+                    <option>Driving Licence</option>
+                    <option>Aadhaar Card</option>
+                    <option>Affidavit sworn before a Magistrate</option>
+                </select>
+            </div>
+
+            <!-- ═══ Submit ═══ -->
+            <div class="submit-bar">
+                <button class="btn-sub" onclick="validateForm()">Submit Form</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzeKW5SRZW6BUTqu69ny1ubZ-jhICStxbEyukxAFaB0E1WLwxOODOmcE9jHHL6ZZOai/exec';
+
+    function jsonp(params) {
+        return new Promise((resolve, reject) => {
+            const cbName = 'cb_' + Date.now() + Math.floor(Math.random() * 1000);
+            const qs = Object.keys(params)
+                .map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k]))
+                .join('&');
+            const script = document.createElement('script');
+            script.src = SCRIPT_URL + '?' + qs + '&callback=' + cbName;
+
+            window[cbName] = (data) => {
+                delete window[cbName];
+                document.body.removeChild(script);
+                resolve(data);
+            };
+
+            script.onerror = () => {
+                delete window[cbName];
+                document.body.removeChild(script);
+                reject(new Error('Network error'));
+            };
+
+            document.body.appendChild(script);
+        });
+    }
+
+    // Show/hide other name fields
+    document.querySelectorAll('input[name="otherName"]').forEach(r => {
+        r.addEventListener('change', () => {
+            document.getElementById('otherNameDetails').style.display =
+                r.value === 'Yes' && r.checked ? 'grid' : 'none';
+        });
+    });
+
+    // ─── Validation Helpers ───
+    const REGEX = {
+        nameOnly:   /^[A-Za-z\s.]+$/,            // Letters, spaces, dots only
+        digits:     /^\d+$/,                       // Digits only
+        mobile:     /^\d{10}$/,                    // Exactly 10 digits
+        pincode:    /^\d{6}$/,                     // Exactly 6 digits
+        dob:        /^\d{2}\s*\/\s*\d{2}\s*\/\s*\d{4}$/,  // DD / MM / YYYY
+        email:      /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/,
+        phone:      /^[\d\s\-+()]{6,15}$/         // Phone: digits, spaces, dashes
+    };
+
+    function clearAllErrors() {
+        document.querySelectorAll('.inp, .sel').forEach(el => el.classList.remove('err'));
+        document.querySelectorAll('.field-error').forEach(el => el.remove());
+    }
+
+    function showFieldError(el, msg) {
+        el.classList.add('err');
+        // Check if an error message already exists for this field
+        const existing = el.parentElement.querySelector('.field-error');
+        if (existing) { existing.textContent = msg; return; }
+        const errDiv = document.createElement('div');
+        errDiv.className = 'field-error';
+        errDiv.textContent = msg;
+        el.insertAdjacentElement('afterend', errDiv);
+    }
+
+    function checkField(id, label, regex, hint) {
+        const el = document.getElementById(id);
+        if (!el) return null;
+        const val = el.value.trim();
+        if (!val) {
+            showFieldError(el, label + ' is required.');
+            return el;
+        }
+        if (regex && !regex.test(val)) {
+            showFieldError(el, hint);
+            return el;
+        }
+        return null;  // no error
+    }
+
+    // ─── Main Validation ───
+    function validateForm() {
+        clearAllErrors();
+        let errors = [];
+        let firstField = null;
+
+        function track(el) { if (el && !firstField) firstField = el; if (el) errors.push(el); }
+
+        // ── Radio buttons ──
+        if (!document.querySelector('input[name="title"]:checked')) {
+            errors.push('Title'); 
+            // highlight all title radios' parent
+            const radRow = document.querySelector('input[name="title"]').closest('.form-row');
+            if (radRow) { const lbl = radRow.querySelector('.lbl'); if (lbl) lbl.style.color = '#e53e3e'; }
+        }
+        if (!document.querySelector('input[name="gender"]:checked')) {
+            errors.push('Gender');
+            const radRow = document.querySelector('input[name="gender"]').closest('.form-row');
+            if (radRow) { const lbl = radRow.querySelector('.lbl'); if (lbl) lbl.style.color = '#e53e3e'; }
+        }
+        if (!document.querySelector('input[name="otherName"]:checked')) {
+            errors.push('Other Name');
+            const radRow = document.querySelector('input[name="otherName"]').closest('.form-row');
+            if (radRow) { const lbl = radRow.querySelector('.lbl'); if (lbl) lbl.style.color = '#e53e3e'; }
+        }
+
+        // ── Section 1: Name fields — letters only ──
+        track(checkField('lastName',  'Last Name',  REGEX.nameOnly, 'Only letters and spaces are allowed. No numbers or special characters.'));
+        track(checkField('firstName', 'First Name', REGEX.nameOnly, 'Only letters and spaces are allowed. No numbers or special characters.'));
+        // Middle name is optional, but if filled must be valid
+        const midEl = document.getElementById('middleName');
+        if (midEl && midEl.value.trim() && !REGEX.nameOnly.test(midEl.value.trim())) {
+            showFieldError(midEl, 'Only letters and spaces are allowed.');
+            track(midEl);
+        }
+
+        // ── Section 2: Abbreviated Name — letters only ──
+        track(checkField('abbrName', 'Abbreviated Name', REGEX.nameOnly, 'Only letters, spaces, and dots are allowed.'));
+
+        // ── Section 5: Date of Birth — DD / MM / YYYY ──
+        const dobEl = document.getElementById('dob');
+        const dobVal = dobEl ? dobEl.value.trim() : '';
+        if (!dobVal) {
+            showFieldError(dobEl, 'Date of Birth is required.');
+            track(dobEl);
+        } else if (!REGEX.dob.test(dobVal)) {
+            showFieldError(dobEl, 'Enter date in DD / MM / YYYY format (e.g. 15 / 08 / 1995).');
+            track(dobEl);
+        } else {
+            // Check valid day/month ranges
+            const parts = dobVal.split('/').map(p => parseInt(p.trim(), 10));
+            const [dd, mm, yyyy] = parts;
+            if (mm < 1 || mm > 12) { showFieldError(dobEl, 'Month must be between 01 and 12.'); track(dobEl); }
+            else if (dd < 1 || dd > 31) { showFieldError(dobEl, 'Day must be between 01 and 31.'); track(dobEl); }
+            else if (yyyy < 1900 || yyyy > new Date().getFullYear()) { showFieldError(dobEl, 'Year must be between 1900 and ' + new Date().getFullYear() + '.'); track(dobEl); }
+        }
+
+        // ── Section 6: Parents — letters only ──
+        track(checkField('fatherLast',  "Father's Last Name",  REGEX.nameOnly, 'Only letters and spaces are allowed.'));
+        track(checkField('fatherFirst', "Father's First Name", REGEX.nameOnly, 'Only letters and spaces are allowed.'));
+        // Optional parent fields — validate format if filled
+        ['fatherMiddle','motherLast','motherFirst','motherMiddle'].forEach(fid => {
+            const el = document.getElementById(fid);
+            if (el && el.value.trim() && !REGEX.nameOnly.test(el.value.trim())) {
+                showFieldError(el, 'Only letters and spaces are allowed.');
+                track(el);
+            }
+        });
+
+        // ── Section 7: Address ──
+        track(checkField('addrFlat',     'Flat / Room / Block No.', null, ''));
+        track(checkField('addrBuilding', 'Building / Premises',     null, ''));
+        track(checkField('addrCity',     'Town / City / District',  REGEX.nameOnly, 'Only letters and spaces are allowed. No numbers or special characters.'));
+        track(checkField('addrState',    'State / UT',              null, ''));
+
+        // Pincode — exactly 6 digits
+        const pinEl = document.getElementById('addrPincode');
+        const pinVal = pinEl ? pinEl.value.trim() : '';
+        if (!pinVal) { showFieldError(pinEl, 'Pincode is required.'); track(pinEl); }
+        else if (!REGEX.pincode.test(pinVal)) { showFieldError(pinEl, 'Pincode must be exactly 6 digits (e.g. 600001).'); track(pinEl); }
+
+        // Office pincode — optional but if filled, must be 6 digits
+        const offPinEl = document.getElementById('officePincode');
+        if (offPinEl && offPinEl.value.trim() && !REGEX.pincode.test(offPinEl.value.trim())) {
+            showFieldError(offPinEl, 'Office Pincode must be exactly 6 digits.');
+            track(offPinEl);
+        }
+
+        // ── Section 9: Phone & Email ──
+        track(checkField('phoneRes', 'Telephone (Residence)', REGEX.phone, 'Enter a valid phone number (digits, spaces, dashes only).'));
+
+        // Office phone — optional but validate if filled
+        const offPhoneEl = document.getElementById('phoneOff');
+        if (offPhoneEl && offPhoneEl.value.trim() && !REGEX.phone.test(offPhoneEl.value.trim())) {
+            showFieldError(offPhoneEl, 'Enter a valid phone number.');
+            track(offPhoneEl);
+        }
+
+        // Mobile — exactly 10 digits
+        const mobEl = document.getElementById('mobile');
+        const mobVal = mobEl ? mobEl.value.trim() : '';
+        if (!mobVal) { showFieldError(mobEl, 'Mobile Number is required.'); track(mobEl); }
+        else if (!REGEX.mobile.test(mobVal)) { showFieldError(mobEl, 'Mobile number must be exactly 10 digits (e.g. 9876543210).'); track(mobEl); }
+
+        // Email — valid format
+        const emailEl = document.getElementById('email');
+        const emailVal = emailEl ? emailEl.value.trim() : '';
+        if (!emailVal) { showFieldError(emailEl, 'Email is required.'); track(emailEl); }
+        else if (!REGEX.email.test(emailVal)) { showFieldError(emailEl, 'Enter a valid email (e.g. name@example.com).'); track(emailEl); }
+
+        // ── Section 10, 12: Selects ──
+        track(checkField('applicantStatus', 'Applicant Status', null, ''));
+        track(checkField('incomeSource',    'Source of Income',  null, ''));
+
+        // ── Section 13: AO Code ──
+        track(checkField('aoArea', 'AO Area Code', null, ''));
+
+        // ── Section 14: Document selects ──
+        track(checkField('proofId',   'Proof of Identity',       null, ''));
+        track(checkField('proofAddr', 'Proof of Address',        null, ''));
+        track(checkField('proofDob',  'Proof of Date of Birth',  null, ''));
+
+        // ── Result ──
+        if (errors.length) {
+            if (firstField && firstField.scrollIntoView) {
+                firstField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            alert('⚠️ Please fix ' + errors.length + ' error(s) highlighted in red before submitting.');
+        } else {
+            submitData();
+        }
+    }
+
+    async function submitData() {
+        const data = {};
+        
+        ['title', 'otherName', 'gender', 'singleParent'].forEach(name => {
+            const el = document.querySelector(`input[name="${name}"]:checked`);
+            if (el) data[name] = el.value;
+        });
+
+        document.querySelectorAll('.inp, .sel').forEach(el => {
+            if (el.id) data[el.id] = el.value;
+        });
+
+        const username = sessionStorage.getItem('loggedIn') || 'Guest';
+        const submitBtn = document.querySelector('.btn-sub');
+        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...';
+        submitBtn.disabled = true;
+
+        try {
+            const res = await jsonp({
+                action: 'submitForm',
+                username: username,
+                data: JSON.stringify(data)
+            });
+            
+            if (res.success) {
+                showSuccess();
+            } else {
+                alert('Submission failed: ' + res.message);
+                submitBtn.innerText = 'Submit Form';
+                submitBtn.disabled = false;
+            }
+        } catch(e) {
+            alert('Connection error. Please check your internet.');
+            submitBtn.innerText = 'Submit Form';
+            submitBtn.disabled = false;
+        }
+    }
+
+    function showSuccess() {
+        const d = document.createElement('div');
+        d.className = 'overlay';
+        d.innerHTML = `<div class="sbox">
+            <div class="sicon"><i class="fa-solid fa-check"></i></div>
+            <h2>Form Submitted Successfully</h2>
+            <p>Your Form 49A details have been validated and recorded.</p>
+            <button class="btn-re" onclick="location.reload()">Start New Activity</button>
+        </div>`;
+        document.body.appendChild(d);
+    }
+
+    function doLogout() {
+        sessionStorage.removeItem('loggedIn');
+        window.location.href = 'login.html';
+    }
+    </script>
+</body>
+</html>
